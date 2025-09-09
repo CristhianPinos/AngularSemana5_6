@@ -6728,11 +6728,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\gabri\\Desktop\\AppSemana5_6\\Solofront\\Angular\\AngularApp\\AngularApp.Server\\AngularApp.Server.csproj",
+      "projectUniqueName": "C:\\Users\\gabri\\Desktop\\AppSemana5_6\\Angular\\AngularApp\\AngularApp.Server\\AngularApp.Server.csproj",
       "projectName": "AngularApp.Server",
-      "projectPath": "C:\\Users\\gabri\\Desktop\\AppSemana5_6\\Solofront\\Angular\\AngularApp\\AngularApp.Server\\AngularApp.Server.csproj",
+      "projectPath": "C:\\Users\\gabri\\Desktop\\AppSemana5_6\\Angular\\AngularApp\\AngularApp.Server\\AngularApp.Server.csproj",
       "packagesPath": "C:\\Users\\gabri\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\gabri\\Desktop\\AppSemana5_6\\Solofront\\Angular\\AngularApp\\AngularApp.Server\\obj\\",
+      "outputPath": "C:\\Users\\gabri\\Desktop\\AppSemana5_6\\Angular\\AngularApp\\AngularApp.Server\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

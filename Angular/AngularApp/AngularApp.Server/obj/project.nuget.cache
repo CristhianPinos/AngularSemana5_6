@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "4jTBv6xRTc8=",
+  "dgSpecHash": "Sg+JcvAT68g=",
   "success": true,
-  "projectFilePath": "C:\\Users\\gabri\\Desktop\\AppSemana5_6\\Solofront\\Angular\\AngularApp\\AngularApp.Server\\AngularApp.Server.csproj",
+  "projectFilePath": "C:\\Users\\gabri\\Desktop\\AppSemana5_6\\Angular\\AngularApp\\AngularApp.Server\\AngularApp.Server.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\gabri\\.nuget\\packages\\humanizer\\2.14.1\\humanizer.2.14.1.nupkg.sha512",
     "C:\\Users\\gabri\\.nuget\\packages\\humanizer.core\\2.14.1\\humanizer.core.2.14.1.nupkg.sha512",

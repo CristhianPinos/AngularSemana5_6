@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using AngularApp.Server.Data;
 using AngularApp.Server.Model;
+using Microsoft.AspNetCore.Identity.Data;
 
 namespace AngularApp.Server.Controllers
 {
@@ -84,14 +85,86 @@ namespace AngularApp.Server.Controllers
             return CreatedAtAction("GetUsuariosModel", new { id = usuariosModel.Id }, usuariosModel);
         }
 
-        [HttpPost(Name ="login")]
-        public async Task<ActionResult<UsuariosModel>> login(string email, string pwd)
+        // POST: api/Usuarios/login
+        [HttpPost("login")]
+        public async Task<ActionResult<UsuariosModel>> Login([FromBody] LoginRequest loginRequest)
         {
-            
-            var uid = _context.UsuariosModel.Where(u => u.correo == email && u.pwd == pwd).FirstOrDefault();
-            
+            Console.WriteLine($"Login attempt: Email={loginRequest.Email}, Password={loginRequest.Password}");
 
-            return Ok(uid);
+            var usuario = await _context.UsuariosModel
+                .Where(u => u.correo == loginRequest.Email && u.pwd == loginRequest.Password)
+                .FirstOrDefaultAsync();
+
+            if (usuario == null)
+            {
+                Console.WriteLine("Login failed: Credenciales inválidas");
+                return Unauthorized(new { message = "Credenciales inválidas" });
+            }
+
+            Console.WriteLine($"Login successful: User={usuario.nombre}, Email={usuario.correo}");
+
+            var cookieOptions = new CookieOptions
+            {
+                HttpOnly = true,
+                Secure = false,
+                SameSite = SameSiteMode.Lax,
+                Expires = DateTime.Now.AddHours(2)
+            };
+
+            Response.Cookies.Append("userName", usuario.nombre, cookieOptions);
+
+            Console.WriteLine($"Cookie created: userName={usuario.nombre}");
+
+            return Ok(new
+            {
+                id = usuario.Id,
+                nombre = usuario.nombre,
+                correo = usuario.correo
+            });
+        }
+
+        [HttpGet("verificar-sesion")]
+        public IActionResult VerificarSesion()
+        {
+            var allCookies = Request.Cookies;
+            foreach (var cookie in allCookies)
+            {
+                Console.WriteLine($"Cookie received: {cookie.Key}={cookie.Value}");
+            }
+
+            var userName = Request.Cookies["userName"];
+
+            if (string.IsNullOrEmpty(userName))
+            {
+                Console.WriteLine("Session verification failed: No userName cookie");
+                return Unauthorized(new { message = "Sesión no válida" });
+            }
+
+            Console.WriteLine($"Session verified: User={userName}");
+
+            var usuario = _context.UsuariosModel
+                .FirstOrDefault(u => u.nombre == userName);
+
+            if (usuario == null)
+            {
+                Console.WriteLine("Session verification failed: User not found in database");
+                return Unauthorized(new { message = "Usuario no encontrado" });
+            }
+
+            return Ok(new
+            {
+                id = usuario.Id,
+                nombre = usuario.nombre,
+                correo = usuario.correo,
+                autenticado = true
+            });
+        }
+
+        [HttpPost("logout")]
+        public IActionResult Logout()
+        {
+            Response.Cookies.Delete("userName");
+            return Ok(new { message = "Sesión cerrada" });
         }
 
         // DELETE: api/Usuarios/5
@@ -99,6 +172,7 @@ namespace AngularApp.Server.Controllers
         public async Task<IActionResult> DeleteUsuariosModel(int id)
         {
             var usuariosModel = await _context.UsuariosModel.FindAsync(id);
+
             if (usuariosModel == null)
             {
                 return NotFound();

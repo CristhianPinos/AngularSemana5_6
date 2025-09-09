@@ -1,13 +1,13 @@
 {
   "Version": 1,
-  "Hash": "xkTnKeGPotiRKGtVFfu8/lB6Awo7cegjNP2x1JO91WE=",
+  "Hash": "u/0l9Hj5FBwWSF2u3g8oLGCClbyLX03jl3zLed1KbcU=",
   "Source": "AngularApp.Server",
   "BasePath": "_content/AngularApp.Server",
   "Mode": "Default",
   "ManifestType": "Build",
   "ReferencedProjectsConfiguration": [
     {
-      "Identity": "C:\\Users\\gabri\\Desktop\\Angular\\AngularApp\\angularapp.client\\angularapp.client.esproj",
+      "Identity": "C:\\Users\\gabri\\Desktop\\AppSemana5_6\\Angular\\AngularApp\\angularapp.client\\angularapp.client.esproj",
       "Version": 2,
       "Source": "angularapp.client",
       "GetPublishAssetsTargets": "GetCurrentProjectPublishStaticWebAssetItems",

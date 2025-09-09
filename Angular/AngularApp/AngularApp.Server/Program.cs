@@ -24,7 +24,8 @@ builder.Services.AddCors(options =>
         {
             builder.WithOrigins("http://localhost:4200") // Especifica los orígenes permitidos
                    .AllowAnyHeader()
-                   .AllowAnyMethod();
+                   .AllowAnyMethod()
+                   .AllowCredentials();
         });
 });
 
