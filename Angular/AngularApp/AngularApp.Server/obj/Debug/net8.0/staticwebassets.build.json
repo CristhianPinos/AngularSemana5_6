@@ -1,0 +1,24 @@
+{
+  "Version": 1,
+  "Hash": "xkTnKeGPotiRKGtVFfu8/lB6Awo7cegjNP2x1JO91WE=",
+  "Source": "AngularApp.Server",
+  "BasePath": "_content/AngularApp.Server",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [
+    {
+      "Identity": "C:\\Users\\gabri\\Desktop\\Angular\\AngularApp\\angularapp.client\\angularapp.client.esproj",
+      "Version": 2,
+      "Source": "angularapp.client",
+      "GetPublishAssetsTargets": "GetCurrentProjectPublishStaticWebAssetItems",
+      "AdditionalPublishProperties": "Configuration=Debug;Platform=AnyCPU",
+      "AdditionalPublishPropertiesToRemove": "WebPublishProfileFile;TargetFramework",
+      "GetBuildAssetsTargets": "GetCurrentProjectBuildStaticWebAssetItems",
+      "AdditionalBuildProperties": "Configuration=Debug;Platform=AnyCPU",
+      "AdditionalBuildPropertiesToRemove": "WebPublishProfileFile;TargetFramework"
+    }
+  ],
+  "DiscoveryPatterns": [],
+  "Assets": [],
+  "Endpoints": []
+}

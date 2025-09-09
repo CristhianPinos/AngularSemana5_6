@@ -1,0 +1,2 @@
+Z:\Uniandes\Estudiantes\Aplicaciones Web\MS2025\Angular\AngularApp\angularapp.client\obj\Debug\angularapp.client.esproj.CoreCompileInputs.cache
+C:\Users\gabri\Desktop\Angular\AngularApp\angularapp.client\obj\Debug\angularapp.client.esproj.CoreCompileInputs.cache

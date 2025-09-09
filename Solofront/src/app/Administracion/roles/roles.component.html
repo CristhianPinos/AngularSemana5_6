@@ -1,0 +1,49 @@
+<div class="container-md">
+  <div class="row">
+    <button class="btn btn-outline-dark" routerLink="/nuevo-rol">
+      Nuevo Rol
+    </button>
+    <div class="header">
+      <h1>Lista de Roles</h1>
+    </div>
+  </div>
+
+  <div class="row">
+    <table class="table table-responsive table-bordered">
+      <thead class="table-dark">
+        <tr>
+          <th>#</th>
+          <th>Nombre</th>
+          <th>Descripción</th>
+          <th>Nivel</th>
+          <th>Activo</th>
+          <th>Opciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let rol of lista_roles; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>{{ rol.nombre }}</td>
+          <td>{{ rol.descripcion }}</td>
+          <td>{{ rol.nivel }}</td>
+          <td>
+            <span [class.text-success]="rol.activo" [class.text-danger]="!rol.activo">
+              {{ rol.activo ? "Sí" : "No" }}
+            </span>
+          </td>
+          <td>
+            <button
+              class="btn btn-outline-success"
+              routerLink="/editar-rol/{{ rol.id }}"
+            >
+              Editar
+            </button>
+            <button class="btn btn-outline-danger" (click)="eliminarRol(rol.id!)">
+              Eliminar
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
